@@ -1,0 +1,96 @@
+# Configuration file for Home Insurance Anomaly Detection Project
+
+# Data Generation Settings
+data_generation:
+  start_date: "2020-01-01"
+  end_date: "2024-01-01"
+  num_states: 35
+  states:
+    - "Alabama", "Alaska", "Arizona", "Arkansas", "California"
+    - "Colorado", "Connecticut", "Delaware", "Florida", "Georgia"
+    - "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa"
+    - "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland"
+    - "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri"
+    - "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey"
+    - "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio"
+  
+  claims_per_day_range: [10, 100]
+  claim_amount_range: [1000, 50000]
+  
+  peril_categories:
+    - "Fire"
+    - "Water Damage"
+    - "Storm"
+    - "Theft"
+    - "Vandalism"
+    - "Natural Disaster"
+    - "Accident"
+    - "Weather Related"
+    - "Equipment Failure"
+    - "Other"
+
+# Anomaly Detection Settings
+anomaly_detection:
+  methods:
+    - "zscore"
+    - "isolation_forest"
+    - "one_class_svm"
+    - "autoencoder"
+  
+  thresholds:
+    zscore_threshold: 3.0
+    isolation_forest_contamination: 0.1
+    one_class_svm_nu: 0.1
+  
+  time_windows:
+    - 7    # 1 week
+    - 30   # 1 month
+    - 90   # 3 months
+    - 365  # 1 year
+
+# LLM Fine-tuning Settings
+llm_fine_tuning:
+  model_name: "microsoft/DialoGPT-medium"  # Smaller model for demo
+  max_length: 512
+  batch_size: 4
+  learning_rate: 2e-5
+  num_epochs: 3
+  warmup_steps: 100
+  
+  # PEFT (QLORA) settings
+  peft:
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.1
+    target_modules: ["q_proj", "v_proj"]
+
+# Data Pipeline Settings
+data_pipeline:
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  retention_days: 90
+  batch_size: 1000
+  
+  # Airflow settings
+  airflow:
+    dag_id: "insurance_anomaly_detection"
+    description: "Daily insurance claims anomaly detection pipeline"
+    tags: ["insurance", "anomaly-detection", "time-series"]
+
+# GPU Settings
+gpu:
+  device: "auto"  # auto, cuda, cpu
+  memory_fraction: 0.8
+  mixed_precision: true
+
+# Logging Settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/project.log"
+  
+# Output Settings
+output:
+  data_dir: "data"
+  models_dir: "models"
+  results_dir: "results"
+  reports_dir: "reports" 
