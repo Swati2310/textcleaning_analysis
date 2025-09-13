@@ -32,7 +32,9 @@ def test_sec_edgar_client():
     print("="*50)
     
     try:
-        client = SECEdgarClient()
+        # Use correct config path
+        config_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'config', 'config.yaml')
+        client = SECEdgarClient(config_path)
         
         # Test getting Apple's CIK
         ticker = "AAPL"
@@ -63,7 +65,9 @@ def test_stock_data_fetcher():
     print("="*50)
     
     try:
-        fetcher = StockDataFetcher()
+        # Use correct config path
+        config_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'config', 'config.yaml')
+        fetcher = StockDataFetcher(config_path)
         
         # Test fetching Apple stock data
         symbol = "AAPL"
@@ -98,7 +102,9 @@ def test_insider_trading_parser():
     print("="*50)
     
     try:
-        parser = InsiderTradingParser()
+        # Use correct config path
+        config_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'config', 'config.yaml')
+        parser = InsiderTradingParser(config_path)
         
         # Test with Apple's CIK
         cik = "0000320193"  # Apple's CIK
