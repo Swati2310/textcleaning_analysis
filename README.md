@@ -1,30 +1,30 @@
-# Home Insurance Anomaly Detection & Claims Analysis Project
+# Financial Fraud Detection & Insider Trading Analysis Project
 
-This project demonstrates a beginner-friendly implementation of anomaly detection models for home insurance time series data, similar to the system deployed at AMFAM. It includes data pipelines, GPU-accelerated processing, and LLM fine-tuning for claims classification.
+This project demonstrates a comprehensive implementation of financial fraud detection using NLP anomaly detection on SEC filings, insider trading analysis, and time-series stock movement data. It includes real-time data pipelines, advanced ML models, and scalable processing for regulatory compliance.
 
 ## 🏗️ Project Overview
 
-This project simulates a production insurance analytics system with the following components:
+This project implements a production-ready financial fraud detection system with the following components:
 
-1. **Anomaly Detection Models** - Statistical and ML-based anomaly detection for insurance claims time series
-2. **Multi-State Data Processing** - Simulated data from 30+ US states
-3. **Data Pipeline with Airflow** - Automated data processing workflows
-4. **GPU Acceleration** - PyTorch-based data processing (extensible to NVIDIA Rapids)
-5. **LLM Fine-tuning** - Instruction fine-tuning using PEFT (QLORA) method
-6. **Claims Classification** - Text classification for insurance peril categories
+1. **SEC Filing Analysis** - NLP anomaly detection on SEC 10-K, 10-Q, 8-K filings
+2. **Insider Trading Detection** - Analysis of Form 4 filings and suspicious trading patterns
+3. **Real-time Data Pipeline** - Kafka + Spark streaming for live market data processing
+4. **Advanced ML Models** - Transformer-based text analysis and time-series anomaly detection
+5. **Graph Neural Networks** - Modeling relationships between companies, insiders, and events
+6. **Regulatory Compliance** - Automated monitoring and alerting for suspicious activities
 
 ## 📁 Project Structure
 
 ```
-textcleaning_analysis/
-├── data/                           # Data storage
+financial_fraud_detector/
+├── data/                           # Data storage (SEC filings, stock data)
 ├── src/                           # Source code
-│   ├── data_generation/          # Synthetic data generation
-│   ├── anomaly_detection/        # Anomaly detection models
-│   ├── data_pipeline/            # Airflow DAGs
-│   ├── llm_fine_tuning/          # LLM instruction fine-tuning
-│   └── claims_classification/    # Claims text classification
-├── notebooks/                     # Jupyter notebooks for exploration
+│   ├── data_collection/          # SEC EDGAR API, stock data fetchers
+│   ├── anomaly_detection/        # NLP and time-series anomaly detection
+│   ├── data_pipeline/            # Kafka + Spark streaming pipeline
+│   ├── llm_fine_tuning/          # Financial text classification models
+│   └── fraud_classification/     # Insider trading and fraud detection
+├── notebooks/                     # Jupyter notebooks for analysis
 ├── config/                       # Configuration files
 ├── tests/                        # Unit tests
 ├── requirements.txt              # Python dependencies

@@ -9,24 +9,44 @@ seaborn==0.13.0
 statsmodels==0.14.0
 prophet==1.1.4
 
-# Deep learning
+# Deep learning and NLP
 torch==2.1.1
 transformers==4.36.2
 datasets==2.16.1
 accelerate==0.25.0
 peft==0.7.1
+sentence-transformers==2.2.2
+spacy==3.7.2
 
-# Airflow for data pipelines
+# Financial data APIs
+yfinance==0.2.28
+alpha-vantage==2.3.1
+sec-edgar-downloader==4.0.6
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Database and caching
+psycopg2-binary==2.9.9
+redis==5.0.1
+sqlalchemy==2.0.23
+
+# Streaming and real-time processing
+kafka-python==2.0.2
+pyspark==3.5.0
 apache-airflow==2.8.1
-apache-airflow-providers-google==10.4.0
 
-# Google Cloud
-google-cloud-bigquery==3.13.0
-google-cloud-storage==2.10.0
+# Web framework and API
+fastapi==0.104.1
+uvicorn==0.24.0
+websockets==12.0
 
 # Data processing
 pyarrow==14.0.2
 fastparquet==2023.10.1
+
+# Graph analysis
+networkx==3.2.1
+dgl==1.1.3
 
 # Utilities
 python-dotenv==1.0.0
